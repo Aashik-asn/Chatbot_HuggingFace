@@ -1,0 +1,145 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPL-Chatbot</title>
+    <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+	
+	<!-- Floating Chatbot Widget -->
+	<div id="chatbot-toggle" onclick="toggleChatbot()" style="
+		position: fixed;
+		bottom: 20px;
+		right: 20px;
+		background-color: #007bff;
+		color: white;
+		padding: 12px 16px;
+		border-radius: 50%;
+		cursor: pointer;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+		z-index: 1000;
+	">
+		💬
+	</div>
+
+	<div id="chatbot-window" style="
+		position: fixed;
+		bottom: 80px;
+		right: 20px;
+		width: 320px;
+		background: #fff;
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+		display: none;
+		flex-direction: column;
+		padding: 16px;
+		z-index: 999;
+		font-family: Arial, sans-serif;
+	">
+		<div style="font-weight: bold; margin-bottom: 10px;">TNPL Chatbot</div>
+		<input type="text" id="tnpl-question" placeholder="Ask a question..." style="width: 100%; padding: 8px;">
+		<button onclick="askTNPL()" style="margin-top: 10px; width: 100%; padding: 8px; cursor: pointer">Ask</button>
+		<div id="tnpl-response" style="margin-top: 15px; font-size: 14px;"></div>
+	</div>
+
+	<script>
+	function toggleChatbot() {
+		const botWindow = document.getElementById("chatbot-window");
+		botWindow.style.display = (botWindow.style.display === "none" || botWindow.style.display === "") ? "flex" : "none";
+	}
+
+	async function askTNPL() {
+		const question = document.getElementById("tnpl-question").value;
+		const responseBox = document.getElementById("tnpl-response");
+		responseBox.innerText = "Thinking...";
+
+		const res = await fetch("http://127.0.0.1:5000/ask", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ question: question })
+		});
+
+		const data = await res.json();
+		responseBox.innerHTML = "<strong>Answer:</strong> " + data.answer;
+	}
+		document.addEventListener("DOMContentLoaded", () => {
+		const inputBox = document.getElementById("tnpl-question");
+		inputBox.addEventListener("keypress", function (e) {
+		if (e.key === "Enter") {
+			askTNPL();
+		}
+		});
+	});
+	</script>
+
+    <header>
+        <div class="tnpl-logo">
+            <img src = 'assets/img/tnpl-new-logo.jpg' alt = "tnpl-logo">
+        </div>
+        <div class="header-right">
+            <div class="company"><a href="#">Company</a></div>
+            <div class="product"><a href="#">Products</a></div>
+            <div class="contact"><a href="#">Contact Us</a></div>
+        </div>
+    </header>
+    <div class="nav-sec">
+        <nav>
+            <a href="#">&#9656; Company</a>
+            <a href="#">&#9656; Products</a>
+            <a href="#">&#9656; Contact Us</a>
+        </nav>
+        <section>
+            <div class="tnpl">TAMILNADU NEWSPRINT AND PAPER LIMITED</div>
+            <h1 class="Chatbot-intro">Implementing Chatbot using Hugging Face: </h1>
+            <div>
+                📌An AI-powered chatbot designed to answer questions about Tamil Nadu Newsprint and Papers Limited (TNPL), including information on its history, products, headquarters, and more. It runs entirely on your local machine using a web browser.
+                <br>
+                <br>
+                <div>
+                    🛠Technology Used:
+                    <ul style="list-style-type:none;" class="points">
+                    <li>Python</li>
+                    <li>Flask (for backend API)</li>
+                    <li>Hugging Face Transformers (distilbert-base-cased-distilled-squad)</li>
+                    <li>HTML and JavaScript (for chatbot UI)</li>
+                    <li>Localhost server (http://127.0.0.1:5000)</li>
+                    </ul>
+                </div>
+                <div>
+                    🔧How It Works:
+                    <ul style="list-style-type:none;" class="points">
+                    <li>User opens index.html in a browser and types a question.</li>
+                    <li>The question is sent to the Flask backend using a POST request to /ask.</li>
+                    <li>The backend uses the Hugging Face model to find the answer based on a text file (tnpl_knowledge.txt).</li>
+                    <li>The answer is sent back and displayed on the webpage.</li>
+                    </ul>
+                </div>
+                <div>
+                    📂Main Files:
+                    <ul style="list-style-type:none;" class="points">
+                    <li>app.py – Python Flask backend server</li>
+                    <li>index.html – Frontend chatbot interface</li>
+                    <li>tnpl_text.txt – Text file containing TNPL facts</li>
+                    <li>requirements.txt – List of required Python packages</li>
+                    </ul>
+                </div>
+                <div>
+                    ✅Features:
+                    <ul style="list-style-type:none;" class="points">
+                    <li>Works offline using localhost</li>
+                    <li>    Custom TNPL question-answering</li>
+                    <li>Lightweight and fast</li>
+                    <li>Easy to update or customize</li>
+                    </ul>
+                </div>
+                <h1 class="Chatbot-intro">Context Used:</h1>
+                <div>
+                    Tamil Nadu Newsprint and Papers Limited (TNPL) is a government-owned enterprise established in 1979 by the Government of Tamil Nadu. Its core mission is to produce newsprint and paper from bagasse, an eco-friendly sugarcane residue, as an alternative to wood pulp, making it one of the world's largest bagasse-based paper mills. TNPL's corporate headquarters is in Guindy, Chennai, Tamil Nadu, India, with its primary paper manufacturing unit located at Kagithapuram in Karur District, famously known as "paper town." The company also operates a packaging board manufacturing unit in Mondipatti, Tiruchirappalli District, and a cement plant at Kagithapuram, which utilizes lime sludge from paper production to create TNPL branded cement. TNPL's diverse product portfolio includes newsprint, various grades of printing and writing paper (such as copier paper), packaging board, and cement. Beyond manufacturing, TNPL is actively involved in energy generation from renewable sources and implements zero-liquid-discharge technologies for waste management. With an impressive annual production capacity of over 400,000 metric tons of paper, more than 200,000 metric tons of packaging board, and over 900 tons per day of cement, TNPL annually recycles nearly 1 million tons of bagasse and efficiently manages water resources. The company is committed to sustainable environmental practices, evidenced by multiple national and international awards for environmental and energy efficiency, its Zero Liquid Discharge (ZLD) system, and its use of renewable energy sources like wind power and biomass. TNPL also contributes to skill development by offering internship and in-plant training opportunities to engineering, environmental science, and paper technology students, alongside environmental awareness programs. Leadership at TNPL includes the Principal Secretary to the Government, Industries Department, Government of Tamil Nadu, as Chairman, and Mr. Pradeep Yadav, IAS, as Managing Director. The official website, [https://www.tnpl.com](https://www.tnpl.com), provides access to Annual Reports, Sustainability Reports, and information on job openings for engineers, technicians, and administrative staff, reflecting its status as a publicly listed company on the Bombay Stock Exchange and National Stock Exchange with a consistent record of profitability and eco-friendly expansion. TNPL's mission is to be India's most respected and sustainable paper and packaging board manufacturer, prioritizing quality, environmental stewardship, and customer satisfaction, while actively engaging in Corporate Social Responsibility (CSR) initiatives across education, healthcare, sanitation, rural development, and renewable energy promotion. Students interested in internships or training can apply by contacting the HR or Training Department via the official contact page or email at personnel.co@tnpl.co.in.
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
